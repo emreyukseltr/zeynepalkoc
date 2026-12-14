@@ -204,7 +204,7 @@
         height:1px;
         background:var(--gold);
         box-shadow:0 0 14px var(--gold);
-        animation:ld 1.4s .1s forwards
+        animation:ld 1.05s .1s forwards
     }
 
     @keyframes ld {
@@ -1672,7 +1672,7 @@
 
     /* portre: perde gibi açılış, yavaş yakınlaşma, altın ışık süzülmesi */
     .frame { clip-path:inset(100% 0 0 0 round 220px 220px 6px 6px) }
-    body.ready .frame { animation:unveil 1.6s .25s cubic-bezier(.7,0,.2,1) forwards }
+    body.ready .frame { animation:unveil 1.3s .1s cubic-bezier(.7,0,.2,1) forwards }
     @keyframes unveil { to { clip-path:inset(0 0 0 0 round 220px 220px 6px 6px) } }
     .pic img { animation:kb 22s ease-in-out infinite alternate; transform-origin:50% 30% }
     @keyframes kb { from { transform:scale(1) } to { transform:scale(1.07) } }
@@ -1747,7 +1747,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
   </div>
   <div class="portrait">
    <div class="halo"></div>
-   <div class="frame"><div class="pic"><span class="mono">Z</span><img src="zeynep.jpg" alt="Av. Zeynep Alkoç" onerror="this.remove()"></div></div>
+   <div class="frame"><div class="pic"><span class="mono">Z</span><img src="zeynep.jpg" fetchpriority="high" decoding="async" alt="Av. Zeynep Alkoç" onerror="this.remove()"></div></div>
    <div class="tag"><b>Av. Zeynep Alkoç</b><span>Arabulucu Avukat</span></div>
   </div>
  </div>
@@ -1893,7 +1893,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 // 1. yükleme (bir kaynak takılırsa açılış ekranı en geç 4 sn'de kalkar)
 const ready=()=>{if(document.body.classList.contains('ready'))return;$('#pre').classList.add('done');document.body.classList.add('ready')};
-addEventListener('load',()=>setTimeout(ready,1300));
+addEventListener('load',()=>setTimeout(ready,950));
 setTimeout(ready,4000);
 
 // 2. içerik üretimi (çalışma alanları)
