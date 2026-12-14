@@ -42,7 +42,7 @@
   "telephone": "+905549278712",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Köprülü - Veysipaşa, 1623. Sk. No: 2 (1. Noterlik yanı)",
+    "streetAddress": "Veysipaşa Mahallesi, 1623. Sokak, Dış Kapı No: 2, İç Kapı No: 1 (1. Noterliğin yanı)",
     "postalCode": "09100",
     "addressLocality": "Efeler",
     "addressRegion": "Aydın",
@@ -1866,7 +1866,7 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
  <div class="wrap">
   <div class="head c rv"><h2 class="t">Büromuz <span class="gold-text">Aydın'da</span></h2><p class="sub">Danışmanlık hizmetleri yalnızca önceden oluşturulan randevu ile verilmektedir.</p></div>
   <div class="loc rv">
-   <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Adres</h3><address>1. Noterliğin yanı, No: 2<br>Köprülü - Veysipaşa, 1623. Sk.<br>09100 Efeler / Aydın</address></div>
+   <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Adres</h3><address>Veysipaşa Mahallesi, 1623.&nbsp;Sokak<br>Dış Kapı No:&nbsp;2, İç&nbsp;Kapı&nbsp;No:&nbsp;1<br>Efeler / Aydın<br>(1.&nbsp;Noterliğin yanı)</address></div>
    <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><h3>Telefon</h3><p><a href="tel:+905549278712">+90 554 927 87 12</a></p></div>
    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Çalışma düzeni</h3><p>Yalnızca randevu ile</p></div>
   </div>
@@ -2015,7 +2015,7 @@ $('#pTabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 $('#pList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=done[pCur];d[b.dataset.i]=!d[b.dataset.i];drawPrep()});
 $('#pShare').addEventListener('click',()=>{
   const d=done[pCur]||{};
-  const t='Alkoç Hukuk Bürosu · Görüşmeye hazırlık ('+pCur+')\n\n'+PREP[pCur].map((x,i)=>(d[i]?'✓ ':'☐ ')+x).join('\n')+'\n\nBüro: 1. Noterliğin yanı, No: 2, Köprülü - Veysipaşa, 1623. Sk., Efeler / Aydın · 0554 927 87 12';
+  const t='Alkoç Hukuk Bürosu · Görüşmeye hazırlık ('+pCur+')\n\n'+PREP[pCur].map((x,i)=>(d[i]?'✓ ':'☐ ')+x).join('\n')+'\n\nBüro: Veysipaşa Mahallesi, 1623. Sokak, Dış Kapı No: 2, İç Kapı No: 1, Efeler / Aydın (1. Noterliğin yanı) · 0554 927 87 12';
   if(navigator.share){navigator.share({title:'Görüşmeye hazırlık',text:t}).catch(()=>{})}
   else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
 });
