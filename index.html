@@ -53,7 +53,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
     :root {
         --bg:#050507;
@@ -1712,6 +1712,7 @@
 try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(location.protocol!='file:'&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(^|\/)index\.html$/,'$1').replace(/\.html$/,'')+location.search+location.hash);}catch(e){}
 addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b});
 </script>
+<style id="perf">#bar{width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}body::after{display:none}@media (hover:hover) and (pointer:fine) and (min-width:1100px){body::after{display:block}}nav::before,.tag,.fab a,.fab button,.links{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}nav::before{background:rgba(5,5,7,.95)}.tag{background:rgba(5,5,7,.93)}.portrait .halo{filter:none}.gold-text{animation:none}.hero .gold-text{animation:shine 8s linear infinite}body.hero-off .hero *,body.hero-off .hero *::before,body.hero-off .hero *::after{animation-play-state:paused!important}</style>
 </head>
 <body>
 <div class="cur" id="cur" aria-hidden="true"></div>
@@ -1927,10 +1928,15 @@ if(fine){
 
 // 4. scroll
 const nav=$('#nav'),secs=$$('header[id],section[id]'),nls=$$('.nl');
-addEventListener('scroll',()=>{
+const bar=$('#bar'),topB=$('#top'),dts=$$('.dots a');let offs=[],tk=0,lastCur='';
+const meas=()=>{offs=secs.map(s=>[s.id,s.offsetTop])};meas();addEventListener('load',meas);addEventListener('resize',meas,{passive:true});setTimeout(meas,2500);
+const onS=()=>{tk=0;
     const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
-    nav.classList.toggle('sc',y>40);$('#bar').style.width=(h>0?Math.min(y/h*100,100):0)+'%';$('#top').classList.toggle('show',y>500);     let cur='hero';secs.forEach(s=>{if(y>=s.offsetTop-220)cur=s.id});     nls.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+cur));     $$('.dots a').forEach(d=>d.classList.toggle('on',d.getAttribute('href')==='#'+cur));
-},{passive:true});
+    nav.classList.toggle('sc',y>40);bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';topB.classList.toggle('show',y>500);
+    let cur='hero';for(const o of offs){if(y>=o[1]-220)cur=o[0]}
+    if(cur!==lastCur){lastCur=cur;nls.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+cur));dts.forEach(d=>d.classList.toggle('on',d.getAttribute('href')==='#'+cur))}
+};
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(onS)},{passive:true});onS();
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 // 5. mobil menü
@@ -2062,8 +2068,8 @@ $('#aForm').addEventListener('submit',e=>{
   });
   bq.textContent=''; parts.forEach(p=>bq.appendChild(p));
   const ws=[...bq.querySelectorAll('.w')];
-  const up=()=>{ const r=bq.getBoundingClientRect(), vh=innerHeight; const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.55))); const k=Math.round(p*ws.length); ws.forEach((w,i)=>w.classList.toggle('on',i<k)); };
-  addEventListener('scroll',up,{passive:true}); up();
+  let lk=-1,bt=0;const up=()=>{ bt=0; const r=bq.getBoundingClientRect(), vh=innerHeight; if(r.bottom<-vh||r.top>vh*2)return; const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.55))); const k=Math.round(p*ws.length); if(k===lk)return; lk=k; ws.forEach((w,i)=>w.classList.toggle('on',i<k)); };
+  addEventListener('scroll',()=>{if(!bt)bt=requestAnimationFrame(up)},{passive:true}); up();
 })();
 // 11. altın tozu
 (()=>{
@@ -2076,14 +2082,16 @@ $('#aForm').addEventListener('submit',e=>{
         p=Array.from({length:Math.min(55,w/22|0)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,v:Math.random()*.3+.08,a:Math.random()*.5+.15}));
     };
     rs();addEventListener('resize',rs);
-    (function d(){
+    let on=true,run=false;const hero=$('#hero');
+    new IntersectionObserver(e=>{on=e[0].isIntersecting;document.body.classList.toggle('hero-off',!on);if(on&&!run){run=true;requestAnimationFrame(d)}}).observe(hero);
+    function d(){if(!on){run=false;return}run=true;
         x.clearRect(0,0,w,h);
         p.forEach(q=>{
             q.y-=q.v;if(q.y<-5){q.y=h+5;q.x=Math.random()*w}
             x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.fillStyle=`rgba(212,175,55,${q.a})`;x.fill();
         });
         requestAnimationFrame(d);
-    })();
+    }
 })();
 </script>
 </body>
