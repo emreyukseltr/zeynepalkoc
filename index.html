@@ -1765,8 +1765,8 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
    <p>Avukat olarak müvekkillerimi temsil ediyor, arabulucu olarak da uyuşmazlıkların mahkeme dışında çözümüne yönelik süreçlerde görev alıyorum. Çalışma ilkem nettir: <strong>açık iletişim, düzenli bilgilendirme ve gizlilik.</strong></p>
   </div>
   <div class="stats words rv" style="--d:.15s">
-   <div class="stat"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b class="gold-text">Arabulucu</b><span>Adalet Bakanlığı Arabulucular Sicili</span></div>
    <div class="stat"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></svg><b class="gold-text">Avukat</b><span>Aydın Barosu</span></div>
+   <div class="stat"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b class="gold-text">Arabulucu</b><span>Adalet Bakanlığı Arabulucular Sicili</span></div>
    <div class="stat"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b class="gold-text">Efeler</b><span>Aydın · Büro</span></div>
    <div class="stat"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><b class="gold-text">Gizlilik</b><span>Randevu ile görüşme</span></div>
   </div>
@@ -2002,14 +2002,17 @@ $$('.ac button').forEach(button => {
 
 // 12. Görüşmeye hazırlık listeleri
 const PREP={
- 'Aile':['Nüfus cüzdanı','Evlilik cüzdanı','Nüfus kayıt örneği (e-Devlet)','Varsa önceki mahkeme kararları ve dilekçeler','Gelir belgesi ya da maaş bordroları','Ortak mal varlığına ilişkin tapu, ruhsat bilgileri','Konuyla ilgili yazışma, mesaj ve belgeler'],
- 'Ceza':['Nüfus cüzdanı','Varsa ifade tutanakları','Size gelen tebligat, çağrı kâğıdı ve yazılar','Varsa iddianame ya da mahkeme yazıları','Olayla ilgili belge, fotoğraf ve kayıtlar','Varsa tanıkların iletişim bilgileri'],
- 'İş':['Nüfus cüzdanı','SGK hizmet dökümü (e-Devlet)','İş sözleşmesi','Maaş bordroları ve banka hesap dökümleri','Fesih bildirimi ya da işten çıkış belgesi','Varsa arabuluculuk son tutanağı'],
- 'Miras':['Nüfus cüzdanı','Mirasçılık belgesi (veraset ilamı), varsa','Murisin nüfus kayıt örneği','Tapu kayıtları ve malvarlığı bilgileri','Varsa vasiyetname','Banka hesapları ve borçlara ilişkin belgeler'],
- 'Gayrimenkul ve Kira':['Nüfus cüzdanı','Tapu belgesi ya da tapu kaydı','Kira sözleşmesi','Kira ödeme dekontları','Varsa ihtarname ve yazışmalar','İmar ve yapı ruhsatı belgeleri, varsa'],
- 'Tüketici':['Nüfus cüzdanı','Fatura ya da satış fişi','Garanti belgesi ve satış sözleşmesi','Satıcı ile yazışmalar ve başvuru kayıtları','Ayıbı gösteren fotoğraf ya da raporlar'],
- 'İcra':['Nüfus cüzdanı','Ödeme emri ve icra dosya numarası','Alacağı gösteren senet, fatura ya da sözleşme','Ödeme dekontları','Varsa haciz ve tebligat evrakı'],
- 'Ticari':['Yetkili kişinin kimliği ve imza sirküleri','Ticaret sicil gazetesi kayıtları','İlgili sözleşmeler','Faturalar ve cari hesap ekstresi','Yazışmalar ve ihtarnameler']
+ 'Aile Hukuku':['Nüfus cüzdanı','Evlilik cüzdanı','Nüfus kayıt örneği (e-Devlet)','Varsa önceki mahkeme kararları ve dilekçeler','Gelir belgesi ya da maaş bordroları','Ortak mal varlığına ilişkin tapu, ruhsat bilgileri','Konuyla ilgili yazışma, mesaj ve belgeler'],
+ 'Ceza Hukuku':['Nüfus cüzdanı','Varsa ifade tutanakları','Size gelen tebligat, çağrı kâğıdı ve yazılar','Varsa iddianame ya da mahkeme yazıları','Olayla ilgili belge, fotoğraf ve kayıtlar','Varsa tanıkların iletişim bilgileri'],
+ 'Hukuk Davaları':['Nüfus cüzdanı','Alacağı ya da zararı gösteren belgeler','İlgili sözleşmeler','Varsa ihtarname ve yazışmalar','Size gelen tebligat ve mahkeme yazıları'],
+ 'İş Hukuku':['Nüfus cüzdanı','SGK hizmet dökümü (e-Devlet)','İş sözleşmesi','Maaş bordroları ve banka hesap dökümleri','Fesih bildirimi ya da işten çıkış belgesi','Varsa arabuluculuk son tutanağı'],
+ 'Miras Hukuku':['Nüfus cüzdanı','Mirasçılık belgesi (veraset ilamı), varsa','Murisin nüfus kayıt örneği','Tapu kayıtları ve malvarlığı bilgileri','Varsa vasiyetname','Banka hesapları ve borçlara ilişkin belgeler'],
+ 'Şirketler Hukuku':['Yetkili kişinin kimliği ve imza sirküleri','Ticaret sicil gazetesi kayıtları','İlgili sözleşmeler','Faturalar ve cari hesap ekstresi','Yazışmalar ve ihtarnameler'],
+ 'Gayrimenkul Hukuku':['Nüfus cüzdanı','Tapu belgesi ya da tapu kaydı','Kira sözleşmesi','Kira ödeme dekontları','Varsa ihtarname ve yazışmalar','İmar ve yapı ruhsatı belgeleri, varsa'],
+ 'Göç ve Vatandaşlık Hukuku':['Pasaport','Varsa ikamet izni kartı','Önceki başvuru evrakı','Varsa çalışma izni belgesi','Size gelen ret ya da tebligat yazıları'],
+ 'İdare Hukuku':['Nüfus cüzdanı','İtiraz etmek istediğiniz işlemin yazısı ve tebliğ tarihi','Kuruma yaptığınız başvurular','Varsa soruşturma evrakı','İlgili yazışmalar'],
+ 'Tüketici Hukuku':['Nüfus cüzdanı','Fatura ya da satış fişi','Garanti belgesi ve satış sözleşmesi','Satıcı ile yazışmalar ve başvuru kayıtları','Ayıbı gösteren fotoğraf ya da raporlar'],
+ 'İcra ve İflas Hukuku':['Nüfus cüzdanı','Ödeme emri ve icra dosya numarası','Alacağı gösteren senet, fatura ya da sözleşme','Ödeme dekontları','Varsa haciz ve tebligat evrakı']
 };
 const PK=Object.keys(PREP),done={};let pCur=PK[0];
 const chip=(v,on,extra)=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${on}">${extra||v}</button>`;
@@ -2030,7 +2033,7 @@ $('#pShare').addEventListener('click',()=>{
 drawPrep();
 
 // 13. Randevu formu
-const TOPICS=['Aile','Ceza','İş','Miras','Gayrimenkul ve Kira','Tüketici','İcra','Ticari','Arabuluculuk','Diğer'];
+const TOPICS=['Aile Hukuku','Ceza Hukuku','Hukuk Davaları','İş Hukuku','Miras Hukuku','Şirketler Hukuku','Gayrimenkul Hukuku','Göç ve Vatandaşlık Hukuku','Arabuluculuk','İdare Hukuku','Tüketici Hukuku','İcra ve İflas Hukuku','Diğer'];
 const TIMES=[['Sabah','09.00 – 12.00'],['Öğleden sonra','13.00 – 17.00'],['Fark etmez','']];
 const WAYS=['Büroda','Telefonla'];
 const days=[];{const t=new Date();t.setHours(12,0,0,0);while(days.length<10){t.setDate(t.getDate()+1);const w=t.getDay();if(w&&w<6)days.push(new Date(t))}}
