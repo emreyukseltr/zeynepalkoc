@@ -2033,7 +2033,7 @@ $('#pShare').addEventListener('click',()=>{
 drawPrep();
 
 // 13. Randevu formu
-const TOPICS=['Aile Hukuku','Ceza Hukuku','Hukuk Davaları','İş Hukuku','Miras Hukuku','Şirketler Hukuku','Gayrimenkul Hukuku','Göç ve Vatandaşlık Hukuku','İdare Hukuku','Tüketici Hukuku','İcra ve İflas Hukuku','Arabuluculuk','Diğer'];
+const TOPICS=['Aile Hukuku','Ceza Hukuku','Hukuk Davaları','İş Hukuku','Miras Hukuku','Şirketler Hukuku','Gayrimenkul Hukuku','Göç ve Vatandaşlık Hukuku','İdare Hukuku','Tüketici Hukuku','İcra ve İflas Hukuku','Diğer','Arabuluculuk'];
 const TIMES=[['Sabah','09.00 – 12.00'],['Öğleden sonra','13.00 – 17.00'],['Fark etmez','']];
 const WAYS=['Büroda','Telefonla'];
 const days=[];{const t=new Date();t.setHours(12,0,0,0);while(days.length<10){t.setDate(t.getDate()+1);const w=t.getDay();if(w&&w<6)days.push(new Date(t))}}
