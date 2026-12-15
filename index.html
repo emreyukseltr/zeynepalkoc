@@ -2058,7 +2058,7 @@ $('#aForm').addEventListener('submit',e=>{
   else if(!/^(90)?0?5\d{9}$/.test(tl))err='Lütfen geçerli bir cep telefonu numarası yazın (05XX XXX XX XX).';
   $('#aErr').textContent=err;if(err)return;
   const d=days[+A.day],t=TIMES.find(x=>x[0]===A.time);
-  const msg=['Merhaba Zeynep Hanım, web sitenizden randevu talebinde bulunmak istiyorum.','','Ad Soyad: '+nm,'Telefon: '+$('#aTel').value.trim(),'Konu: '+A.topic,'Tercih ettiğim gün: '+fmtD(d)+' '+fmtW(d),'Zaman: '+A.time+(t&&t[1]?' ('+t[1]+')':''),'Görüşme şekli: '+A.way,'','Uygun olup olmadığını bildirirseniz sevinirim.'].join('\n');
+  const msg=['Merhaba Zeynep Hanım, web siteniz üzerinden randevu talebinde bulunmak istiyorum.','','Ad Soyad: '+nm,'Telefon: '+$('#aTel').value.trim(),'Konu: '+A.topic,'Tercih ettiğim gün: '+fmtD(d)+' '+fmtW(d),'Zaman: '+A.time+(t&&t[1]?' ('+t[1]+')':''),'Görüşme şekli: '+A.way,'','Belirttiğim gün ve saatte uygun olup olmadığınızı bildirmenizi rica ederim.','','Teşekkür eder, iyi çalışmalar dilerim.'].join('\n');
   window.open('https://wa.me/905549278712?text='+encodeURIComponent(msg),'_blank','noopener');
 });
 
