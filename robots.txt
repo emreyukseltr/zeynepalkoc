@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeynepalkoc.av.tr/sitemap.xml
