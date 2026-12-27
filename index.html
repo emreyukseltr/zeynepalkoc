@@ -42,7 +42,7 @@
   "telephone": "+905549278712",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Veysipaşa Mahallesi, 1623. Sokak, Dış Kapı No: 2, İç Kapı No: 1 (1. Noterliğin yanı)",
+    "streetAddress": "Kurtuluş Mahallesi, Adnan Menderes Bulvarı No: 34, Pehlivanoğlu Sitesi, Kat: 4, Daire: 8",
     "postalCode": "09100",
     "addressLocality": "Efeler",
     "addressRegion": "Aydın",
@@ -541,12 +541,12 @@ addEventListener('pageshow',function(){var h=document.documentElement,b=h.style.
  <div class="wrap">
   <div class="head c rv"><h2 class="t">Büromuz <span class="gold-text">Aydın'da</span></h2><p class="sub">Danışmanlık hizmetleri yalnızca önceden oluşturulan randevu ile verilmektedir.</p></div>
   <div class="loc rv">
-   <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Adres</h3><address>Veysipaşa Mahallesi, 1623.&nbsp;Sokak<br>Dış Kapı No:&nbsp;2, İç&nbsp;Kapı&nbsp;No:&nbsp;1<br>Efeler / Aydın<br>(1.&nbsp;Noterliğin yanı)</address></div>
+   <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Adres</h3><address>Kurtuluş Mahallesi, Adnan Menderes&nbsp;Bulvarı<br>No:&nbsp;34, Pehlivanoğlu&nbsp;Sitesi<br>Kat:&nbsp;4, Daire:&nbsp;8<br>Efeler / Aydın</address></div>
    <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><h3>Telefon</h3><p><a href="tel:+905549278712">+90 554 927 87 12</a></p></div>
    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Çalışma düzeni</h3><p>Yalnızca randevu ile</p></div>
   </div>
-  <div class="map rv"><iframe title="Alkoç Hukuk Bürosu konumu" src="https://www.google.com/maps?q=Ayd%C4%B1n%201.%20Noterli%C4%9Fi%2C%20Efeler&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-  <div class="dir rv"><a class="btn" href="tel:+905549278712">Büroyu Ara</a><a class="btn ghost" href="https://wa.me/905549278712" target="_blank" rel="noopener">WhatsApp'tan Yaz</a><a class="btn ghost" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14b92bf81b1a9689:0x8723c2691341c6e9?sa=X&amp;ved=1t:8290&amp;ictx=111" target="_blank" rel="noopener">Yol Tarifi Al</a></div>
+  <div class="map rv"><iframe title="Alkoç Hukuk Bürosu konumu" src="https://www.google.com/maps?q=Adnan%20Menderes%20Bulvar%C4%B1%20No%3A34%20Pehlivano%C4%9Flu%20Sitesi%2C%20Efeler%2C%20Ayd%C4%B1n&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="dir rv"><a class="btn" href="tel:+905549278712">Büroyu Ara</a><a class="btn ghost" href="https://wa.me/905549278712" target="_blank" rel="noopener">WhatsApp'tan Yaz</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Adnan%20Menderes%20Bulvar%C4%B1%20No%3A34%20Pehlivano%C4%9Flu%20Sitesi%2C%20Efeler%2C%20Ayd%C4%B1n" target="_blank" rel="noopener">Yol Tarifi Al</a></div>
  </div>
 </section>
 
@@ -705,7 +705,7 @@ $('#pTabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 $('#pList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=done[pCur];d[b.dataset.i]=!d[b.dataset.i];drawPrep()});
 $('#pShare').addEventListener('click',()=>{
   const d=done[pCur]||{};
-  const t='Alkoç Hukuk Bürosu · Görüşmeye hazırlık ('+pCur+')\n\n'+PREP[pCur].map((x,i)=>(d[i]?'✓ ':'☐ ')+x).join('\n')+'\n\nBüro: Veysipaşa Mahallesi, 1623. Sokak, Dış Kapı No: 2, İç Kapı No: 1, Efeler / Aydın (1. Noterliğin yanı) · 0554 927 87 12';
+  const t='Alkoç Hukuk Bürosu · Görüşmeye hazırlık ('+pCur+')\n\n'+PREP[pCur].map((x,i)=>(d[i]?'✓ ':'☐ ')+x).join('\n')+'\n\nBüro: Kurtuluş Mahallesi, Adnan Menderes Bulvarı No: 34, Pehlivanoğlu Sitesi, Kat: 4, Daire: 8, Efeler / Aydın · 0554 927 87 12';
   if(navigator.share){navigator.share({title:'Görüşmeye hazırlık',text:t}).catch(()=>{})}
   else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
 });
